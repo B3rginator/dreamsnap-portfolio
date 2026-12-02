@@ -28,7 +28,7 @@ function Icon({
   name,
   className,
 }: {
-  name: 'sparkle' | 'home' | 'image' | 'trophy' | 'calendar' | 'medal' | 'moon';
+  name: 'sparkle' | 'home' | 'image' | 'trophy' | 'calendar' | 'medal' | 'moon' | 'sun';
   className?: string;
 }) {
   const paths: Record<typeof name, ReactNode> = {
@@ -44,6 +44,19 @@ function Icon({
     calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
     medal: <><circle cx="12" cy="8" r="5" /><path d="m8.2 12-1.3 9 5.1-3 5.1 3-1.3-9" /></>,
     moon: <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />,
+    sun: (
+      <>
+        <circle cx="12" cy="12" r="5" />
+        <line x1="12" y1="1" x2="12" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </>
+    ),
   };
 
   return (
@@ -303,7 +316,30 @@ function App() {
   const [participatedOnly, setParticipatedOnly] = useState(true);
   const [visibleCount, setVisibleCount] = useState(DREAMSNAPS_PAGE_SIZE);
   const [highscore, setHighscore] = useState<HighscoreKey>('score');
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const shouldBeDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+    setIsDarkMode(shouldBeDark);
+    if (shouldBeDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  }, []);
+
+  function toggleTheme() {
+    const newDarkMode = !isDarkMode;
+    setIsDarkMode(newDarkMode);
+    if (newDarkMode) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -427,6 +463,14 @@ function App() {
             <a className="nav-link" href="#gallery">Gallery</a>
             <a className="nav-link" href="#highscores">High Scores</a>
           </nav>
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDarkMode ? 'Light mode' : 'Dark mode'}
+          >
+            <Icon name={isDarkMode ? 'sun' : 'moon'} />
+          </button>
         </header>
 
         <main id="main-content">

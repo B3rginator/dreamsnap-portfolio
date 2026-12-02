@@ -155,7 +155,7 @@ Hvis to DreamSnaps har samme værdi, skal sorteringen have en stabil sekundær s
 - Konfigurer Vite's `base` korrekt til repository-navnet, hvis hjemmesiden publiceres som et project site på `https://<owner>.github.io/<repository>/`.
 - Brug relative eller base-aware asset paths, så billeder virker på GitHub Pages.
 - GitHub Actions workflowet skal have mindst mulige nødvendige permissions.
-
+ 
 ## Ikke en del af første version
 
 - Upload via browseren.
