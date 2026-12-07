@@ -470,21 +470,24 @@ function App() {
               className="day-night-switch"
               checked={isDarkMode}
               onChange={toggleTheme}
-              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             />
             <label htmlFor="day-night-switch" className="day-night-switch-label">
-              <div className="celestial sun"></div>
-              <div className="celestial moon"></div>
-              <div className="mountains">
-                <div></div>
-                <div></div>
-              </div>
-              <div className="decorations">
-                <div className="decoration"></div>
-                <div className="decoration"></div>
-                <div className="decoration"></div>
-                <div className="decoration"></div>
-              </div>
+              <span className="visually-hidden">Dark mode</span>
+              <span className="day-night-scene" aria-hidden="true">
+                <span className="celestial sun" />
+                <span className="celestial moon">
+                  <span className="crater" />
+                  <span className="crater" />
+                  <span className="crater" />
+                </span>
+                <span className="mountains"><span /><span /></span>
+                <span className="decorations">
+                  <span className="decoration" />
+                  <span className="decoration" />
+                  <span className="decoration" />
+                  <span className="decoration" />
+                </span>
+              </span>
             </label>
           </div>
         </header>

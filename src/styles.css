@@ -186,194 +186,152 @@ select:focus-visible {
   display: flex;
   align-items: center;
   margin-inline-start: auto;
+  flex-shrink: 0;
 }
 
 .day-night-switch {
-  display: none;
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .day-night-switch-label {
-  --size: 70px;
-  --height: calc(var(--size) / 2);
-  --padding: calc(var(--size) * 0.04);
-  --border-width: calc(var(--size) * 0.02);
-  --transition-duration: 250ms;
-  --switch-size: calc(var(--height) - 2 * var(--padding) - 2 * var(--border-width));
-  --pos-right: calc(var(--size) - var(--switch-size) - var(--padding) - 2 * var(--border-width));
-
-  width: var(--size);
-  height: var(--height);
-  border-radius: var(--height);
-  border: var(--border-width) solid white;
-  position: relative;
-  transition: all var(--transition-duration) ease-in-out;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
   cursor: pointer;
-  display: inline-block;
+}
+
+.day-night-switch:focus-visible + .day-night-switch-label .day-night-scene {
+  outline: 3px solid var(--purple-dark);
+  outline-offset: 3px;
+}
+
+.day-night-scene {
+  position: relative;
+  display: block;
+  inline-size: 70px;
+  block-size: 35px;
+  overflow: hidden;
+  border: 2px solid #3190bf;
+  border-radius: 999px;
   background-color: #6cbde5;
-  border-color: #3190bf;
+  transition: background-color 250ms ease, border-color 250ms ease;
 }
 
-.day-night-switch:checked + .day-night-switch-label {
-  background-color: #0a1626;
-  border-color: #1a3d5c;
+.day-night-switch:checked + .day-night-switch-label .day-night-scene {
+  background-color: #223349;
+  border-color: #2a4569;
 }
 
-.day-night-switch-label .celestial {
-  transition: all var(--transition-duration) ease-in-out;
-  width: var(--switch-size);
-  height: var(--switch-size);
-  border: var(--border-width) solid transparent;
+.day-night-scene .celestial {
   position: absolute;
+  top: 3px;
+  inline-size: 25px;
+  block-size: 25px;
+  border: 2px solid;
   border-radius: 50%;
-  background: white;
+  transition: transform 250ms ease, opacity 250ms ease;
 }
 
-.day-night-switch-label .celestial.sun {
+.day-night-scene .sun {
+  right: 3px;
   background-color: #fdc82e;
   border-color: #e3ad0d;
-  left: var(--padding);
-  top: var(--padding);
+}
+
+.day-night-switch:checked + .day-night-switch-label .sun {
+  transform: translateY(28px) scale(0.3);
+  opacity: 0;
+}
+
+.day-night-scene .moon {
+  left: 3px;
+  overflow: hidden;
+  background-color: #d2cec4;
+  border-color: #a9a18f;
+  transform: translateY(28px) scale(0.3);
+  opacity: 0;
+}
+
+.day-night-switch:checked + .day-night-switch-label .moon {
   transform: scale(1);
   opacity: 1;
 }
 
-.day-night-switch:checked + .day-night-switch-label .celestial.sun {
-  transform: scale(0);
-  opacity: 0;
-}
-
-.day-night-switch-label .celestial.moon {
-  background-color: #e0e0e0;
-  border-color: #c0c0c0;
-  left: var(--pos-right);
-  top: var(--padding);
-  transform: scale(0);
-  opacity: 0;
-}
-
-.day-night-switch:checked + .day-night-switch-label .celestial.moon {
-  transform: scale(1);
-  opacity: 1;
-}
-
-.day-night-switch-label .mountains {
-  display: inline-block;
+.day-night-scene .crater {
   position: absolute;
-  top: calc(var(--switch-size) * 0.85);
-  left: calc(var(--switch-size) * 0.7);
+  inline-size: 5px;
+  block-size: 5px;
+  border: 1px solid #a9a18f;
+  border-radius: 50%;
 }
 
-.day-night-switch-label .mountains > div {
+.day-night-scene .crater:nth-child(1) { top: 3px; left: 2px; }
+.day-night-scene .crater:nth-child(2) { top: 11px; left: 8px; }
+.day-night-scene .crater:nth-child(3) { top: 5px; right: 2px; }
+
+.day-night-scene .mountains > span {
   position: absolute;
-  display: inline-block;
-  border-width: var(--border-width);
-  border-style: solid;
+  bottom: -16px;
+  left: 22px;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 2px solid #a8a8a8;
+  border-radius: 3px;
+  background: #d4d4d4;
   transform: rotate(45deg);
-  transition: var(--transition-duration) all ease-in-out;
-  border-top-left-radius: calc(var(--switch-size) * 0.1);
-  background-color: white;
-  border-color: black;
+  transition: background-color 250ms ease, border-color 250ms ease;
 }
 
-.day-night-switch-label .mountains > div:nth-child(1) {
-  width: calc(var(--switch-size) * 0.9);
-  height: calc(var(--switch-size) * 0.9);
-  top: calc(var(--switch-size) * 0.1);
-  left: 0;
+.day-night-scene .mountains > span + span {
+  left: 37px;
+  bottom: -10px;
+  inline-size: 14px;
+  block-size: 14px;
 }
 
-.day-night-switch-label .mountains > div:nth-child(2) {
-  width: calc(var(--switch-size) * 0.45);
-  height: calc(var(--switch-size) * 0.45);
-  top: calc(var(--switch-size) * 0.2);
-  left: calc(var(--switch-size) * 0.6);
+.day-night-switch:checked + .day-night-switch-label .mountains > span {
+  background: #878787;
+  border-color: #5c5c5c;
 }
 
-.day-night-switch:checked + .day-night-switch-label .mountains > div {
-  background-color: #2a2a3a;
-  border-color: #4a4a5a;
-}
-
-.day-night-switch-label .decorations {
+.day-night-scene .decoration {
   position: absolute;
-}
-
-.day-night-switch-label .decorations .decoration {
-  transition: all var(--transition-duration) ease-in-out;
-  position: absolute;
-  background-color: white;
+  background: white;
   border-radius: 50%;
-  width: calc(max(var(--border-width) * 0.75, 2px));
-  height: calc(max(var(--border-width) * 0.75, 2px));
+  transition: top 250ms ease, left 250ms ease, width 250ms ease, height 250ms ease;
 }
 
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration {
-  background-color: white;
-}
+.day-night-scene .decoration:nth-child(1) { top: 17px; left: 9px; width: 21px; height: 8px; border-radius: 8px; }
+.day-night-scene .decoration:nth-child(2) { top: 14px; left: 8px; width: 9px; height: 9px; }
+.day-night-scene .decoration:nth-child(3) { top: 14px; left: 21px; width: 8px; height: 8px; }
+.day-night-scene .decoration:nth-child(4) { top: 11px; left: 14px; width: 11px; height: 11px; }
 
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(1) {
-  border-radius: calc(var(--switch-size) * 0.3);
-  width: calc(var(--switch-size) * 0.85);
-  height: calc(var(--switch-size) * 0.3);
-  top: calc(var(--switch-size) * 0.6);
-  left: calc(var(--switch-size) * 0.45);
-}
-
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(2) {
+.day-night-switch:checked + .day-night-switch-label .decoration {
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
-  width: calc(var(--switch-size) * 0.35);
-  height: calc(var(--switch-size) * 0.35);
-  top: calc(var(--switch-size) * 0.5);
-  left: calc(var(--switch-size) * 0.35);
+  animation: twinkle 2s ease-in-out infinite alternate;
 }
 
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(3) {
-  border-radius: 50%;
-  width: calc(var(--switch-size) * 0.3);
-  height: calc(var(--switch-size) * 0.3);
-  top: calc(var(--switch-size) * 0.5);
-  left: calc(var(--switch-size) * 0.85);
-}
-
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(4) {
-  border-radius: 50%;
-  width: calc(var(--switch-size) * 0.4);
-  height: calc(var(--switch-size) * 0.4);
-  top: calc(var(--switch-size) * 0.4);
-  left: calc(var(--switch-size) * 0.55);
-}
-
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration {
-  animation: twinkle 4s ease-in-out infinite alternate;
-}
-
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(2) {
-  animation-delay: 300ms;
-  animation-duration: 2.5s;
-}
-
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(3) {
-  animation-delay: 800ms;
-  animation-duration: 3.5s;
-}
-
-.day-night-switch:checked + .day-night-switch-label .decorations .decoration:nth-child(4) {
-  animation-delay: 1400ms;
-  animation-duration: 3s;
-}
+.day-night-switch:checked + .day-night-switch-label .decoration:nth-child(1) { top: 9px; left: 38px; }
+.day-night-switch:checked + .day-night-switch-label .decoration:nth-child(2) { top: 17px; left: 44px; animation-delay: 300ms; }
+.day-night-switch:checked + .day-night-switch-label .decoration:nth-child(3) { top: 6px; left: 53px; animation-delay: 800ms; }
+.day-night-switch:checked + .day-night-switch-label .decoration:nth-child(4) { top: 20px; left: 59px; animation-delay: 1400ms; }
 
 @keyframes twinkle {
-  0% {
-    opacity: 0.3;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 0.3;
-    transform: scale(0.8);
+  to { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-night-scene,
+  .day-night-scene * {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
