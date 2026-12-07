@@ -1,13 +1,42 @@
 {
   "dreamsnaps": [
     {
+      "id": 177,
+      "title": "Where Magic Freezes",
+      "theme": "Where Magic Freezes",
+      "date": "2026-12-02",
+      "endDate": "2026-12-09",
+      "description": "Create a frozen world with a look fit for its ruler.",
+      "image": "/images/dreamsnaps/Where Magic Freezes.jpg",
+      "isMine": true,
+      "score": 0,
+      "ranking": 0,
+      "rewards": {
+        "moonstones": 0
+      },
+      "tags": [
+        "Bold x2",
+        "Elegant x2",
+        "Frozen x1",
+        "Lavish x1"
+      ],
+      "mandatoryTags": [
+        "Bold x2",
+        "Elegant x2",
+        "Frozen x1",
+        "Lavish x1"
+      ],
+      "bonusTags": []
+    },
+    {
       "id": 176,
       "title": "Golden Fall Farms",
       "theme": "Golden Fall Farms",
       "date": "2026-11-25",
       "endDate": "2026-12-02",
       "description": "Build an autumn farm scene around golden foliage, apple picking, or a pumpkin patch.",
-      "image": "/images/dreamsnaps/placeholder.svg",
+      "image": "/images/dreamsnaps/Golden Fall Farms.jpg",
+      "isMine": true,
       "score": 0,
       "ranking": 0,
       "rewards": {
