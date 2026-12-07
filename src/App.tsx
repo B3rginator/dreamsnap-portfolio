@@ -463,14 +463,30 @@ function App() {
             <a className="nav-link" href="#gallery">Gallery</a>
             <a className="nav-link" href="#highscores">High Scores</a>
           </nav>
-          <button
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDarkMode ? 'Light mode' : 'Dark mode'}
-          >
-            <Icon name={isDarkMode ? 'sun' : 'moon'} />
-          </button>
+          <div className="theme-toggle-container">
+            <input
+              type="checkbox"
+              id="day-night-switch"
+              className="day-night-switch"
+              checked={isDarkMode}
+              onChange={toggleTheme}
+              aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            />
+            <label htmlFor="day-night-switch" className="day-night-switch-label">
+              <div className="celestial sun"></div>
+              <div className="celestial moon"></div>
+              <div className="mountains">
+                <div></div>
+                <div></div>
+              </div>
+              <div className="decorations">
+                <div className="decoration"></div>
+                <div className="decoration"></div>
+                <div className="decoration"></div>
+                <div className="decoration"></div>
+              </div>
+            </label>
+          </div>
         </header>
 
         <main id="main-content">
