@@ -1,0 +1,515 @@
+/* Album: the filter card, month pages and the polaroid grid */
+.album {
+  padding-block-end: clamp(3rem, 7vw, 5rem);
+}
+
+/* Index card taped to the desk, with a kraft sheet peeking out behind it */
+.index-wrap {
+  position: relative;
+  isolation: isolate;
+  margin-block-end: clamp(1.5rem, 3.5vw, 2.5rem);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0.4rem;
+    background: var(--kraft);
+    box-shadow: var(--shadow-paper);
+    rotate: 0.9deg;
+  }
+}
+
+.index-card {
+  container: toolbar / inline-size;
+  position: relative;
+  padding: clamp(1.1rem, 2.6vw, 1.7rem) clamp(1rem, 3vw, 2rem) clamp(0.9rem, 2vw, 1.3rem);
+  border-block-start: 0.45rem solid var(--rose);
+  border-radius: 0.4rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.index-tape {
+  inset-block-start: -0.9rem;
+  inset-inline-start: clamp(1.5rem, 8%, 6rem);
+  rotate: -3deg;
+}
+
+.toolbar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 1.15rem 1.5rem;
+
+  @container toolbar (inline-size >= 28rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .field--search,
+    .sort-set,
+    .toolbar-actions {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container toolbar (inline-size >= 46rem) {
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+
+    .field--search {
+      grid-column: auto;
+    }
+
+    .sort-set {
+      grid-column: 1 / 3;
+    }
+
+    .toolbar-actions {
+      grid-column: 3;
+    }
+  }
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.1rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sort-set {
+  display: block;
+}
+
+.field-label {
+  display: block;
+  padding: 0;
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+
+/* Search: a handwritten dashed line with a magnifier */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: var(--tap);
+  padding-inline: 0.2rem;
+  border-block-end: 2px dashed var(--ink-soft);
+  border-radius: 0.2rem;
+  color: var(--ink-soft);
+
+  &:has(input:focus-visible) {
+    border-block-end-style: solid;
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: var(--tap);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    color-scheme: light;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    outline: none;
+
+    &::placeholder {
+      color: var(--ink-soft);
+      font-weight: 500;
+      opacity: 1;
+    }
+  }
+}
+
+/* Selects dressed as luggage tags */
+.tag-field {
+  --tag-bg: var(--sky);
+
+  position: relative;
+  isolation: isolate;
+  padding: 0.55rem 2.5rem 0.4rem 2.4rem;
+  filter: drop-shadow(0 1px 1px var(--shadow-a)) drop-shadow(0 4px 5px var(--shadow-b));
+
+  &.tag-field--tag {
+    --tag-bg: var(--mint);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--tag-bg);
+    clip-path: polygon(1.3rem 0, 100% 0, 100% 100%, 1.3rem 100%, 0 50%);
+  }
+
+  /* The punched string hole */
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - 0.23rem);
+    inset-inline-start: 0.95rem;
+    inline-size: 0.46rem;
+    block-size: 0.46rem;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 1px 2px rgb(59 47 42 / 0.55);
+  }
+
+  &:has(select:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  select {
+    inline-size: 100%;
+    min-block-size: var(--tap);
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    color: var(--ink);
+    color-scheme: light;
+    font-size: 1rem;
+    font-weight: 800;
+    outline: none;
+    text-overflow: ellipsis;
+  }
+
+  .tag-chevron {
+    position: absolute;
+    inset-block-end: 0.95rem;
+    inset-inline-end: 0.8rem;
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  .field-label {
+    padding-inline-start: 0.1rem;
+  }
+}
+
+/* Sort: sticker chips built on real radio buttons */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.6rem 0.7rem;
+  padding-block-start: 0.35rem;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+
+  input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:has(input:focus-visible) .chip-face {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  &:hover .chip-face {
+    border-style: solid;
+  }
+}
+
+.chip-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding: 0.4rem 1.05rem;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 999px;
+  background: var(--paper-shade);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  rotate: 0deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      rotate var(--dur) var(--ease),
+      background-color var(--dur-fast);
+  }
+
+  /* Check badge: a second, non-colour cue for the chosen chip */
+  .icon {
+    position: absolute;
+    inset-block-start: -0.5rem;
+    inset-inline-end: -0.35rem;
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    padding: 0.22rem;
+    border-radius: 50%;
+    background: var(--berry);
+    color: #fff;
+    scale: 0;
+    stroke-width: 2.6;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale var(--dur) var(--ease);
+    }
+  }
+}
+
+.chip input:checked + .chip-face {
+  border-style: solid;
+  border-color: var(--teal-deep);
+  background: var(--teal-deep);
+  color: #fffcf4;
+  rotate: -1.5deg;
+
+  .icon {
+    scale: 1;
+  }
+}
+
+.chip:nth-child(even) input:checked + .chip-face {
+  rotate: 1.2deg;
+}
+
+/* "My entries only": a hand-stamped checkbox */
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+
+.stamp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-block-size: var(--tap);
+  cursor: pointer;
+  font-weight: 800;
+
+  input {
+    --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.8 5 5L19.5 6.5'/%3E%3C/svg%3E");
+
+    display: inline-grid;
+    flex: none;
+    place-content: center;
+    inline-size: 1.75rem;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 2px dashed var(--ink-soft);
+    border-radius: 0.45rem;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    rotate: -3deg;
+
+    &::before {
+      content: '';
+      inline-size: 1.15rem;
+      aspect-ratio: 1;
+      background: var(--berry);
+      mask: var(--check) no-repeat center / contain;
+      scale: 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scale var(--dur-fast) var(--ease);
+      }
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
+    }
+
+    &:checked {
+      border-color: var(--berry);
+      border-style: solid;
+      background: color-mix(in oklab, var(--butter) 75%, transparent);
+    }
+
+    &:checked::before {
+      scale: 1;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* Month pages and the polaroid grid */
+.album-results {
+  min-block-size: 14rem;
+}
+
+.month-group + .month-group {
+  margin-block-start: 1.25rem;
+}
+
+.month-heading {
+  position: relative;
+  display: inline-block;
+  margin: 1.25rem 0 0.9rem 0.35rem;
+  padding-block-end: 0.3rem;
+  color: var(--on-desk);
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 2.7rem);
+
+  .squiggle {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -0.2rem;
+    inline-size: 100%;
+    block-size: 0.55rem;
+    color: var(--rose);
+    overflow: visible;
+  }
+}
+
+.snap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 2.25rem 1.75rem;
+  padding: 1.1rem 0.5rem 0.9rem;
+}
+
+.snap-item {
+  --tilt: -2.2deg;
+
+  position: relative;
+  max-inline-size: 26rem;
+  margin-inline: auto;
+  inline-size: 100%;
+
+  &:nth-child(4n + 2) {
+    --tilt: 1.4deg;
+
+    translate: 0 0.5rem;
+  }
+
+  &:nth-child(4n + 3) {
+    --tilt: -0.8deg;
+  }
+
+  &:nth-child(4n + 4) {
+    --tilt: 2deg;
+
+    translate: 0 0.35rem;
+  }
+
+  &:is(:hover, :focus-within) {
+    z-index: 3;
+  }
+
+  .polaroid {
+    block-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snap-item[data-drop] .polaroid {
+    animation: drop-in 440ms var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+    rotate: calc(var(--tilt) * 2.6);
+  }
+}
+
+/* Loading: blank taped polaroids */
+.polaroid.is-skeleton {
+  pointer-events: none;
+}
+
+.skeleton-line {
+  display: block;
+  block-size: 1.1rem;
+  margin-block: 0.25rem;
+  border-radius: 999px;
+  background: var(--paper-shade);
+
+  &.is-short {
+    inline-size: 55%;
+  }
+}
+
+/* Empty state */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  max-inline-size: 34rem;
+  margin: 1.5rem auto 0;
+  padding: 2rem 1.5rem 2.25rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-paper);
+  text-align: center;
+
+  .empty-doodle {
+    inline-size: min(12rem, 60%);
+    block-size: auto;
+    margin-block-end: 0.5rem;
+    color: var(--ink-soft);
+    rotate: -3deg;
+  }
+
+  .sticker-btn {
+    margin-block-start: 0.5rem;
+  }
+}
+
+.empty-title {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.6rem);
+}
+
+.empty-hint {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Turn the page */
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.75rem;
+  margin-block-start: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.more-note {
+  color: var(--on-desk-soft);
+  font-size: 1.55rem;
+}
+
+.more-btn {
+  --tilt: -2deg;
+
+  padding: 0.85rem 1.7rem;
+  font-size: 1.25rem;
+
+  .icon {
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+  }
+}

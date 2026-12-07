@@ -1,0 +1,80 @@
+/* Design tokens: a warm paper desk by day, a lamp-lit desk at night (paper stays paper). */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* Craft palette */
+  --kraft: #c9a66b;
+  --teal: #2f7f79;
+  --teal-deep: #1f6b65;
+  --rose: #e58fa3;
+  --butter: #f8de8b;
+  --mint: #b7e0cf;
+  --sky: #b9d5f0;
+  --berry: #b83a63;
+  --gold: #edc25a;
+  --silver: #cdd2da;
+  --bronze: #d99c68;
+
+  /* Desk (page) surface */
+  --desk: light-dark(#f7eedb, #211a2c);
+  --desk-dot: light-dark(rgb(122 92 52 / 0.2), rgb(243 233 214 / 0.08));
+  --lamp: light-dark(rgb(255 224 150 / 0.4), rgb(255 190 110 / 0.18));
+  --on-desk: light-dark(#3b2f2a, #f3e9d6);
+  --on-desk-soft: light-dark(#6a5a50, #cdbfaf);
+  --link: light-dark(#1f6b65, #86d6cc);
+  --focus: light-dark(#1f6b65, #8fd8cf);
+  --doodle: light-dark(#8a6f55, #cdbfaf);
+
+  /* Paper surfaces always carry dark ink */
+  --paper: light-dark(#fffcf4, #efe3ca);
+  --paper-shade: light-dark(#f3ebd8, #e3d5b6);
+  --paper-edge: light-dark(#e6dac0, #cdbb96);
+  --ink: #3b2f2a;
+  --ink-soft: light-dark(#6a5a50, #5f5047);
+  --link-paper: #1f6b65;
+  --focus-paper: #1f6b65;
+  --rule: light-dark(rgb(88 132 168 / 0.3), rgb(70 106 138 / 0.34));
+  --margin-line: light-dark(#e58fa3, #d4788d);
+  --graph-minor: light-dark(rgb(105 160 205 / 0.16), rgb(70 120 165 / 0.2));
+  --graph-major: light-dark(rgb(105 160 205 / 0.34), rgb(70 120 165 / 0.38));
+  --graph-paper: light-dark(#f8fbfc, #e6ecea);
+  --graphite: #4a4039;
+
+  /* Wood, stamps and shadows */
+  --wood-top: light-dark(#d8b07a, #8e6a44);
+  --wood-front: light-dark(#b88a55, #6c4d31);
+  --wood-grain: light-dark(rgb(110 70 30 / 0.16), rgb(0 0 0 / 0.2));
+  --scrim: rgb(30 22 42 / 0.74);
+  --shadow-a: light-dark(rgb(74 48 22 / 0.14), rgb(0 0 0 / 0.36));
+  --shadow-b: light-dark(rgb(74 48 22 / 0.26), rgb(0 0 0 / 0.5));
+  --shadow-c: light-dark(rgb(74 48 22 / 0.36), rgb(0 0 0 / 0.62));
+  --shadow-paper: 0 1px 1px var(--shadow-a), 0 8px 16px -6px var(--shadow-b);
+  --shadow-lift: 0 2px 2px var(--shadow-a), 0 22px 30px -12px var(--shadow-c);
+
+  /* Type */
+  --font-display: 'Fredoka Variable', ui-rounded, 'Arial Rounded MT Bold', 'Nunito', system-ui,
+    sans-serif;
+  --font-body: 'Nunito Variable', ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', 'Bradley Hand', 'Segoe Print', ui-rounded, system-ui, sans-serif;
+
+  /* Layout and motion */
+  --page-width: 77.5rem;
+  --gutter: clamp(0.875rem, 4vw, 2rem);
+  --header-height: 3.75rem;
+  --tap: 2.75rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+
+  accent-color: var(--teal-deep);
+  scrollbar-color: light-dark(#9a7b49, #a892c0) var(--desk);
+}

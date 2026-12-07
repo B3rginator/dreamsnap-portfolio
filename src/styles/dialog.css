@@ -1,0 +1,416 @@
+/* Detail view: a native modal dialog styled as an open book */
+.spread-dialog {
+  inline-size: min(66rem, calc(100% - 1.5rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kraft) transparent;
+
+  /* Closed state: also the exit target. Transforms only run for people who allow motion. */
+  opacity: 0;
+  transition-property: opacity, scale, rotate, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: var(--ease);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.96;
+    rotate: -1deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 100ms;
+  }
+}
+
+/* Open state; `data-closing` lets browsers without top-layer exit transitions still animate out */
+.spread-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 1;
+    rotate: 0deg;
+
+    @starting-style {
+      scale: 0.96;
+      rotate: -1deg;
+    }
+  }
+}
+
+.spread-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.spread-dialog::backdrop {
+  background-color: rgb(30 22 42 / 0);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+.spread-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: var(--scrim);
+
+  @starting-style {
+    background-color: rgb(30 22 42 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spread-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+.spread {
+  position: relative;
+  display: grid;
+  border-radius: 0.7rem;
+  box-shadow:
+    0 2px 2px var(--shadow-a),
+    0 40px 80px -24px rgb(0 0 0 / 0.65);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+}
+
+/* Close sticker rides along at the top corner while the spread scrolls */
+.close-rail {
+  position: sticky;
+  inset-block-start: 0.6rem;
+  z-index: 5;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  block-size: 0;
+  padding-inline-end: 0.8rem;
+  pointer-events: none;
+}
+
+.close-sticker {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-block-start: 0.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow:
+    0 0 0 0.2rem var(--paper),
+    var(--shadow-paper);
+  color: var(--ink);
+  pointer-events: auto;
+  rotate: 6deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      rotate var(--dur) var(--ease),
+      scale var(--dur-fast) var(--ease);
+  }
+
+  &:hover {
+    rotate: -4deg;
+    scale: 1.06;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--focus-paper);
+    outline-offset: 0.45rem;
+  }
+
+  .icon {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    stroke-width: 2.6;
+  }
+}
+
+.leaf {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.leaf--left {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(3rem, 6vw, 3.5rem) clamp(2rem, 5vw, 3rem);
+  border-radius: 0.7rem 0.7rem 0 0;
+  background-image:
+    linear-gradient(0deg, rgb(60 35 10 / 0.1), transparent 8%), var(--grain);
+
+  @media (min-width: 52rem) {
+    border-radius: 0.7rem 0 0 0.7rem;
+    background-image:
+      linear-gradient(270deg, rgb(60 35 10 / 0.14), transparent 12%), var(--grain);
+  }
+}
+
+.leaf--right {
+  container: leaf / inline-size;
+  padding-inline-start: clamp(2.6rem, 6vw, 4rem);
+  padding-block-start: clamp(2.25rem, 5vw, 3.25rem);
+  border-radius: 0 0 0.7rem 0.7rem;
+  background-image:
+    linear-gradient(180deg, rgb(60 35 10 / 0.1), transparent 6%), var(--grain);
+
+  @media (min-width: 52rem) {
+    border-radius: 0 0.7rem 0.7rem 0;
+    background-image:
+      linear-gradient(90deg, rgb(60 35 10 / 0.14), transparent 12%), var(--grain);
+  }
+
+  /* Rose notebook margin */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: clamp(1.8rem, 4.6vw, 3rem);
+    inline-size: 2px;
+    background: var(--margin-line);
+    opacity: 0.75;
+  }
+}
+
+.dialog-polaroid {
+  inline-size: min(100%, 31rem);
+  padding: 1rem 1rem 0.6rem;
+
+  &::before {
+    display: none;
+  }
+}
+
+.dialog-caption {
+  min-block-size: 4.2rem;
+  margin: 0;
+  padding: 0.9rem 0.2rem 0.2rem;
+  font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.3rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.dialog-tape-a {
+  inset-block-start: -0.75rem;
+  inset-inline-start: -1.7rem;
+  rotate: -36deg;
+}
+
+.dialog-tape-b {
+  inset-block-start: -0.75rem;
+  inset-inline-end: -1.7rem;
+  rotate: 34deg;
+}
+
+@media (max-width: 40rem) {
+  .dialog-tape-a {
+    inset-inline-start: -1rem;
+  }
+
+  .dialog-tape-b {
+    inset-inline-end: -1rem;
+  }
+}
+
+.note-eyebrow {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.note-title {
+  margin-block: 0.15rem 0.3rem;
+  color: var(--ink);
+  font-size: clamp(2.6rem, 1.7rem + 3vw, 3.7rem);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.note-date {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.stamp-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-block: 1.3rem 1.4rem;
+}
+
+.big-stamp {
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  padding: 0.65rem 0.5rem 0.55rem;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 0.65rem;
+  color: var(--ink);
+  text-align: center;
+
+  &:nth-child(1) {
+    rotate: -1.5deg;
+  }
+
+  &:nth-child(2) {
+    rotate: 1deg;
+  }
+
+  &:nth-child(3) {
+    rotate: -0.8deg;
+  }
+
+  dt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+
+  dt .icon {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+
+    @media (max-width: 30rem) {
+      display: none;
+    }
+  }
+
+  &:nth-child(1) dt .icon {
+    color: #a1700f;
+  }
+
+  &:nth-child(2) dt .icon {
+    color: var(--berry);
+  }
+
+  &:nth-child(3) dt .icon {
+    color: var(--teal-deep);
+  }
+
+  dd {
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Narrow pages (or big text): stamps become full-width rows so long numbers never wrap */
+@container leaf (inline-size < 26rem) {
+  .stamp-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .big-stamp {
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.9rem;
+    text-align: start;
+
+    dd {
+      font-size: 1.6rem;
+    }
+
+    dt {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+/* Description sits on notebook lines */
+.note-body {
+  max-inline-size: 62ch;
+  background: repeating-linear-gradient(
+    transparent 0 calc(1.75rem - 1px),
+    var(--rule) calc(1.75rem - 1px) 1.75rem
+  );
+  line-height: 1.75rem;
+}
+
+.tag-group {
+  margin-block-start: 1.4rem;
+}
+
+.tag-heading {
+  margin-block-end: 0.35rem;
+  font-size: 1.8rem;
+}
+
+.washi-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.55rem 0.7rem;
+}
+
+.washi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1.1rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.25;
+
+  .icon {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    stroke-width: 2.6;
+  }
+}
+
+/* Required: serrated tape with a check. Bonus: dashed pill with a plus. */
+.washi--required {
+  background: var(--mint);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 4px) 25%,
+    100% 50%,
+    calc(100% - 4px) 75%,
+    100% 100%,
+    0 100%,
+    4px 75%,
+    0 50%,
+    4px 25%
+  );
+}
+
+.washi--bonus {
+  border: 2px dashed var(--ink-soft);
+  border-radius: 999px;
+  background: #f5c6d1;
+}
+
+@media (forced-colors: active) {
+  .spread,
+  .washi,
+  .big-stamp,
+  .close-sticker {
+    border: 2px solid CanvasText;
+  }
+}

@@ -1,0 +1,202 @@
+/* Bookmark-tab navigation and the sun/moon sticker */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  block-size: var(--header-height);
+  pointer-events: none;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  inline-size: min(100% - 2 * var(--gutter) + 1rem, var(--page-width) + 1rem);
+  margin-inline: auto;
+}
+
+.bookmarks {
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.bookmark-list {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1rem 1.1rem 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  pointer-events: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 0.5rem, #000 calc(100% - 1rem), transparent);
+
+  & > li {
+    flex: none;
+  }
+}
+
+.bookmark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 3.25rem;
+  padding: 0.9rem 1.05rem 0.5rem;
+  border-radius: 0 0 0.95rem 0.95rem;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  box-shadow:
+    0 1px 1px var(--shadow-a),
+    0 6px 10px -4px var(--shadow-b);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  translate: 0 -0.5rem;
+  transition: color var(--dur-fast);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color var(--dur-fast),
+      translate var(--dur) var(--ease);
+  }
+
+  &:hover {
+    color: var(--ink);
+    translate: 0 -0.2rem;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--focus-paper);
+    outline-offset: -6px;
+  }
+
+  /* Pencil underline marks the current page (shape, not just colour) */
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.9rem;
+    inset-block-end: 0.35rem;
+    block-size: 0.4rem;
+    background: var(--berry);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4Q3 0 6 4T12 4T18 4T24 4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+      repeat-x left center / auto 100%;
+    scale: 0 1;
+    transform-origin: left;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale var(--dur-slow) var(--ease);
+    }
+  }
+
+  &[aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+    translate: 0 0;
+
+    &::after {
+      scale: 1;
+    }
+  }
+
+  .icon {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+
+    @media (max-width: 30rem) {
+      display: none;
+    }
+  }
+}
+
+.theme-sticker {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-block-start: 0.55rem;
+  margin-inline-end: 0.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--butter);
+  box-shadow:
+    0 0 0 0.2rem var(--paper),
+    var(--shadow-paper);
+  color: var(--ink);
+  pointer-events: auto;
+  translate: 0 0;
+  rotate: 8deg;
+  scale: 1;
+
+  &[data-scheme='dark'] {
+    background: var(--sky);
+    rotate: -8deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      rotate var(--dur) var(--ease),
+      scale var(--dur-fast) var(--ease);
+  }
+
+  &:hover {
+    rotate: 0deg;
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 0.5rem;
+  }
+
+  /* A dashed stitch ring inside the sticker */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0.28rem;
+    border: 1.5px dashed rgb(59 47 42 / 0.5);
+    border-radius: 50%;
+  }
+}
+
+.theme-sticker-face {
+  display: grid;
+  place-items: center;
+
+  .icon {
+    inline-size: 1.55rem;
+    block-size: 1.55rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flip-in 380ms var(--ease);
+  }
+}
+
+@keyframes flip-in {
+  from {
+    rotate: -100deg;
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .bookmark,
+  .theme-sticker {
+    border: 2px solid CanvasText;
+  }
+
+  .bookmark[aria-current]::after {
+    background: Highlight;
+  }
+}
