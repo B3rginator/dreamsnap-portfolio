@@ -1,0 +1,469 @@
+/* Reset + shared primitives */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Keeps focused elements and anchor targets clear of sticky UI (WCAG 2.4.11). */
+  scroll-padding-block-start: calc(var(--appbar-h) + var(--cmdbar-sticky) + 0.75rem);
+  scrollbar-color: var(--line-strong) transparent;
+  accent-color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-inline-size: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Screen-reader-only (not display:none, so it stays in the accessibility tree). */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  translate: 0 -200%;
+
+  &:focus-visible {
+    translate: 0 0;
+    outline-color: var(--amber);
+  }
+}
+
+/* Icons: one sprite, <use> references, stroke inherited from the outer svg. */
+.icon {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-block-size: var(--target);
+  min-inline-size: var(--target);
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--edge);
+  border-radius: var(--r-md);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--lift-color);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: -1px -1px;
+      box-shadow: 4px 4px 0 var(--lift-color);
+    }
+  }
+
+  &:active {
+    translate: 2px 2px;
+    box-shadow: 0 0 0 var(--lift-color);
+  }
+}
+
+.btn--primary {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--bg);
+}
+
+.btn--block {
+  inline-size: 100%;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+
+  > .icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.875rem;
+    margin-block: auto;
+    color: var(--ink-2);
+    pointer-events: none;
+  }
+
+  > :is(input, select) {
+    inline-size: 100%;
+    min-block-size: var(--target);
+    padding: 0.5rem 0.875rem;
+    border: 2px solid var(--line-strong);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: border-color var(--t-fast) var(--ease);
+
+    &:hover {
+      border-color: var(--ink);
+    }
+  }
+
+  > input {
+    padding-inline-start: 2.75rem;
+  }
+
+  > input::placeholder {
+    color: var(--ink-2);
+    opacity: 1;
+    font-weight: 500;
+  }
+
+  > select {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  > .field__chevron {
+    inset-inline-start: auto;
+    inset-inline-end: 0.7rem;
+  }
+}
+
+/* Native checkbox restyled as a switch (role="switch" keeps native keyboard + state). */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-block-size: var(--target);
+  padding-inline: 0.25rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+
+  > input {
+    appearance: none;
+    position: relative;
+    flex: none;
+    inline-size: 3rem;
+    block-size: 1.75rem;
+    margin: 0;
+    border: 2px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease),
+      border-color var(--t-fast) var(--ease);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 0.2rem;
+      inline-size: 1.05rem;
+      block-size: 1.05rem;
+      border-radius: 50%;
+      background: var(--ink-2);
+      translate: 0 -50%;
+      transition:
+        translate var(--t-med) var(--ease),
+        background-color var(--t-fast) var(--ease);
+    }
+
+    &:checked {
+      border-color: var(--ink);
+      background: var(--ink);
+
+      &::before {
+        translate: 1.3rem -50%;
+        background: var(--bg);
+      }
+    }
+  }
+}
+
+/* ---------- Segmented control (radios, tabs and pressed-buttons share this look) ---------- */
+.seg {
+  --n: 2;
+  --i: 0;
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0.25rem;
+  border: 2px solid var(--line-strong);
+  border-radius: calc(var(--r-md) + 0.25rem);
+  background: var(--surface);
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 0.25rem;
+    inset-inline-start: 0.25rem;
+    inline-size: calc((100% - 0.5rem) / var(--n));
+    border-radius: var(--r-md);
+    background: var(--ink);
+    transform: translateX(calc(var(--i) * 100%));
+    transition: transform var(--t-med) var(--ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+.seg__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: calc(var(--target) - 0.5rem);
+  min-inline-size: 2.5rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+
+  &:is([aria-selected='true'], [aria-pressed='true'], :has(:checked)) {
+    color: var(--bg);
+  }
+
+  /* Radio inputs stay in the accessibility tree and keep native arrow-key behaviour. */
+  > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:has(> input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Hit area grows to the full 44px control height without changing the look. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.25rem -0.125rem;
+  }
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.875rem 0.375rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  max-inline-size: 100%;
+
+  > span {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+    border-radius: 50%;
+    background: var(--surface-3);
+
+    /* Larger pointer target without a larger chip. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.35rem;
+
+      @media (pointer: coarse) {
+        inset: -0.6rem;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+    }
+
+    .icon {
+      inline-size: 0.9rem;
+      block-size: 0.9rem;
+      stroke-width: 2.25;
+    }
+  }
+}
+
+/* Forced colours: keep borders/outlines where fills disappear. */
+@media (forced-colors: active) {
+  .btn,
+  .chip,
+  .seg,
+  .field > :is(input, select) {
+    border-color: ButtonText;
+  }
+
+  .seg::before {
+    display: none;
+  }
+
+  .seg__item:is([aria-selected='true'], [aria-pressed='true'], :has(:checked)) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+    color: ButtonText;
+  }
+
+  .switch > input:checked {
+    background: Highlight;
+  }
+}

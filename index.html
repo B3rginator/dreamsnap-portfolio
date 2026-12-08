@@ -3,12 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+          var chrome = stored === 'dark' ? '#0F0F23' : '#EEF2FF';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = chrome;
+          });
+        }
+      } catch (error) {}
+    </script>
+    <meta name="theme-color" content="#EEF2FF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0F23" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23DB2777'/%3E%3Cpath d='M12 11h16l6 8-14 15L6 19l6-8Z' fill='%23fff'/%3E%3Cpath d='M6 19h28M15.5 11 13 19l7 15 7-15-2.5-8' fill='none' stroke='%23DB2777' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
     <meta
       name="description"
       content="A personal gallery of DreamSnaps, results, and Moonstones."
     />
-    <meta name="theme-color" content="#f5f2fb" />
-    <title>DreamSnaps — My Gallery</title>
+    <title>DreamSnaps — Player Profile</title>
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,224 @@
+/* Leaderboard: a scoreboard of the top 10. */
+.board {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.board__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem 6rem minmax(0, 1fr) minmax(11rem, 1.6fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 1rem 0.65rem 0.7rem;
+  border: 2px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+
+  @media (hover: hover) {
+    &:hover:not(.board__row--skeleton) {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--lift-color);
+    }
+  }
+
+  &:has(.board__open:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+.board__row--skeleton {
+  min-block-size: 4.5rem;
+
+  .skeleton-bar {
+    inline-size: 100%;
+    block-size: 2.4rem;
+  }
+}
+
+/* Top three are medal-shaped (a pennant) AND carry their number: shape + number + colour. */
+.medal {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 3rem;
+  border-radius: 0.7rem;
+  background: var(--surface-3);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1;
+  justify-self: center;
+}
+
+.board__row[data-place] .medal {
+  padding-block-end: 0.4rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  color: var(--on-medal);
+}
+
+.board__row[data-place='1'] .medal {
+  background: var(--gold);
+}
+.board__row[data-place='2'] .medal {
+  background: var(--silver);
+}
+.board__row[data-place='3'] .medal {
+  background: var(--bronze);
+}
+
+.board__thumb {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: 0.6rem;
+  background: var(--surface-3);
+}
+
+.board__copy {
+  min-inline-size: 0;
+}
+
+.board__title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.board__open {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-align: start;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.board__meta {
+  margin-block-start: 0.2rem;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  text-wrap: balance;
+}
+
+.board__score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.75rem, auto);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.board__bar {
+  display: block;
+  block-size: 0.95rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.board__fill {
+  --hue: var(--blue);
+  display: block;
+  inline-size: calc(var(--bar) * 100%);
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--hue);
+  transform-origin: left center;
+}
+
+.board__row[data-metric='ranking'] .board__fill {
+  --hue: var(--violet);
+}
+
+.board__value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: end;
+}
+
+.board__note {
+  margin-block-start: 0.9rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board__fill {
+    animation: bar-grow 480ms var(--ease) both;
+    animation-delay: calc(var(--n, 0) * 30ms);
+  }
+}
+
+@container page (max-width: 46rem) {
+  .board__row {
+    grid-template-columns: 3rem 5rem minmax(0, 1fr);
+    grid-template-areas:
+      'medal thumb copy'
+      'score score score';
+    padding: 0.6rem 0.7rem 0.75rem;
+  }
+
+  .medal {
+    grid-area: medal;
+  }
+
+  .board__thumb {
+    grid-area: thumb;
+  }
+
+  .board__copy {
+    grid-area: copy;
+  }
+
+  .board__score {
+    grid-area: score;
+  }
+}
+
+@media (forced-colors: active) {
+  .board__row {
+    border-color: CanvasText;
+  }
+
+  .medal,
+  .board__fill {
+    forced-color-adjust: none;
+  }
+}
+
+/* Very large text: thumbnails make way for the title. */
+@container page (max-width: 16rem) {
+  .board__row {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    grid-template-areas:
+      'medal copy'
+      'score score';
+  }
+
+  .board__thumb {
+    display: none;
+  }
+}

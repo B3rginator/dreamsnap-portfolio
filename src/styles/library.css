@@ -1,0 +1,768 @@
+/* Library: command bar, chips, tiles, table, pagination, empty state. */
+
+/* ---------- Command bar ---------- */
+.cmdbar {
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  padding: 0.65rem;
+  border: 2px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--lift-color);
+
+  @media (min-width: 68.75em) {
+    position: sticky;
+    inset-block-start: 0.5rem;
+  }
+}
+
+.cmdbar__tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  flex: 1 1 100%;
+  gap: 0.6rem;
+  min-inline-size: 0;
+}
+
+.cmdbar__search,
+.field--sort {
+  grid-column: 1 / -1;
+}
+
+.cmdbar__tools > .switch {
+  grid-column: 1 / -1;
+}
+
+.field--sort > select {
+  padding-inline-start: 2.6rem;
+}
+
+.seg--view {
+  flex: none;
+  align-self: flex-start;
+  margin-inline-start: auto;
+  max-inline-size: 100%;
+}
+
+/* Very large text: the view switch keeps its icons, the words stay available to assistive tech. */
+@container page (max-width: 16rem) {
+  .seg--view .seg__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container page (min-width: 44rem) {
+  .cmdbar__tools {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1 1 0;
+  }
+
+  .cmdbar__search,
+  .field--sort {
+    grid-column: auto;
+  }
+
+  .cmdbar__search {
+    flex: 1 1 12rem;
+    min-inline-size: 9rem;
+  }
+
+  .cmdbar__tools > .field:not(.cmdbar__search) {
+    flex: 0 1 9.25rem;
+    min-inline-size: 8rem;
+  }
+
+  .cmdbar__tools > .field--tag {
+    flex-basis: 8.25rem;
+  }
+
+  .cmdbar__tools > .field--sort {
+    flex: 0 0 12.75rem;
+  }
+
+  .cmdbar__tools > .switch {
+    flex: none;
+  }
+}
+
+/* ---------- Status row ---------- */
+.library__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-block: 0.9rem 1rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.library__count {
+  flex: 1 1 100%;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@container page (min-width: 44rem) {
+  .library__count {
+    flex: 1 1 auto;
+    text-align: end;
+  }
+}
+
+.library__clear {
+  min-block-size: var(--target);
+  padding-inline: 0.85rem;
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--surface-3);
+    }
+  }
+}
+
+/* ---------- Grid view ---------- */
+.snapgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--gap);
+}
+
+.snap {
+  --tone: var(--violet);
+  --glow: light-dark(transparent, color-mix(in oklab, var(--tone) 55%, transparent));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: 2px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+
+  @media (hover: hover) {
+    &:hover:not(.snap--skeleton) {
+      transform: translate(-2px, -3px);
+      box-shadow:
+        4px 5px 0 var(--lift-color),
+        0 0 26px -6px var(--glow);
+    }
+  }
+
+  /* One focus ring for the whole tile, drawn on the card (the stretched button hides its own). */
+  &:has(.snap__open:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+.snap__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-block-end: 2px solid var(--edge);
+  background: var(--surface-3);
+}
+
+.picture {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.snap__stats {
+  position: absolute;
+  inset: auto 0.5rem 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  pointer-events: none;
+}
+
+.stat-chip dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.5rem;
+  border: 2px solid var(--surface);
+  border-radius: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums lining-nums;
+
+  .icon {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    stroke-width: 2.2;
+  }
+}
+
+.stat-chip--blue dd {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+.stat-chip--violet dd {
+  background: var(--violet);
+  color: var(--on-violet);
+}
+.stat-chip--teal dd {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.snap__body {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.85rem 0.85rem;
+}
+
+.snap__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.snap__open {
+  color: inherit;
+  text-align: start;
+
+  /* Stretch the button's hit area over the whole card. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.snap__meta {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.snap__theme {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+
+.snap--skeleton {
+  pointer-events: none;
+
+  .snap__media {
+    background: color-mix(in oklab, var(--ink) 9%, var(--surface));
+  }
+
+  .snap__body {
+    gap: 0.5rem;
+    padding-block: 0.9rem 1rem;
+  }
+}
+
+/* ---------- No-image plate ---------- */
+.plate {
+  --tone: var(--blue);
+  --on-tone: var(--on-blue);
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--tone);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--on-tone) 11%, transparent) 0 7px,
+    transparent 7px 14px
+  );
+  color: var(--on-tone);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0.55rem;
+    border: 2px dashed color-mix(in oklab, var(--on-tone) 50%, transparent);
+    border-radius: 0.7rem;
+  }
+}
+
+.plate--violet {
+  --tone: var(--violet);
+  --on-tone: var(--on-violet);
+}
+.plate--teal {
+  --tone: var(--teal);
+  --on-tone: var(--on-teal);
+}
+.plate--pink {
+  --tone: var(--pink);
+  --on-tone: var(--on-pink);
+}
+.plate--amber {
+  --tone: var(--amber);
+  --on-tone: var(--on-amber);
+}
+
+.plate__initial {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 52cqh, 9rem);
+  line-height: 1;
+  text-shadow: 0 0.04em 0 color-mix(in oklab, var(--on-tone) 18%, transparent);
+}
+
+.plate__label {
+  position: absolute;
+  inset-block-start: 1.05rem;
+  inset-inline-start: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@container (max-height: 7rem) {
+  .plate__label {
+    display: none;
+  }
+
+  .plate::before {
+    inset: 0.3rem;
+    border-width: 1.5px;
+  }
+}
+
+/* ---------- Table view ---------- */
+.tablewrap {
+  container: tbl / inline-size;
+  overflow-x: clip;
+  border: 2px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.snaptable {
+  --thead-top: 0px;
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+
+  @media (min-width: 68.75em) {
+    --thead-top: calc(var(--cmdbar-sticky) + 0.25rem);
+  }
+
+  @media (max-width: 68.74em) {
+    --thead-top: var(--appbar-h);
+  }
+
+  thead th {
+    position: sticky;
+    inset-block-start: var(--thead-top);
+    z-index: 2;
+    padding: 0;
+    border-block-end: 2px solid var(--edge);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-align: start;
+    text-transform: uppercase;
+
+    &:not(:has(> button)) {
+      padding: 0.75rem 0.85rem;
+    }
+
+    &.is-num {
+      text-align: end;
+    }
+
+    > button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      inline-size: 100%;
+      min-block-size: var(--target);
+      padding: 0 0.85rem;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: start;
+      text-transform: inherit;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--ink);
+        }
+      }
+    }
+
+    &.is-num > button {
+      justify-content: flex-end;
+    }
+
+    &[aria-sort] {
+      color: var(--ink);
+    }
+  }
+
+  .sort__dir {
+    display: none;
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    stroke-width: 2.4;
+  }
+
+  .sort__idle {
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    opacity: 0.6;
+  }
+
+  th[aria-sort] .sort__idle {
+    display: none;
+  }
+
+  th[aria-sort] .sort__dir {
+    display: block;
+  }
+
+  th[aria-sort='descending'] .sort__dir {
+    rotate: 180deg;
+  }
+
+  tbody tr {
+    position: relative;
+
+    &:nth-child(even) > * {
+      background: var(--surface-2);
+    }
+
+    &:has(.t-title__open:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: -3px;
+    }
+
+    @media (hover: hover) {
+      &:hover > * {
+        background: var(--surface-3);
+      }
+    }
+  }
+
+  td,
+  tbody th {
+    padding: 0.55rem 0.85rem;
+    border-block-end: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+}
+
+.t-thumb {
+  inline-size: 7.5rem;
+  padding-inline-end: 0 !important;
+}
+
+.t-thumb__frame {
+  position: relative;
+  inline-size: 6.25rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: 0.55rem;
+  background: var(--surface-3);
+}
+
+.t-date {
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+
+.t-title {
+  text-align: start;
+  font-weight: 700;
+}
+
+.t-title__open {
+  color: inherit;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--t-fast) var(--ease);
+
+  /* Pointer convenience only: the button itself is the keyboard target. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.t-theme {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.t-stat {
+  white-space: nowrap;
+  text-align: end;
+  font-size: 0.875rem;
+  font-weight: 700;
+
+  .icon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-end: 0.4rem;
+    vertical-align: -0.15em;
+  }
+}
+
+.t-stat--blue .icon {
+  color: var(--blue-fg);
+}
+.t-stat--violet .icon {
+  color: var(--violet-fg);
+}
+.t-stat--teal .icon {
+  color: var(--teal-fg);
+}
+
+.t-label {
+  display: none;
+}
+
+/* Stacked cards below ~42rem (the table's own width, so it also reacts to text scale). */
+@container tbl (max-width: 41.99rem) {
+  .snaptable {
+    display: block;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 6.25rem repeat(3, minmax(0, 1fr));
+      grid-template-areas:
+        'thumb title title title'
+        'thumb date date date'
+        'thumb score rank moon';
+      align-items: center;
+      gap: 0.2rem 0.7rem;
+      padding: 0.8rem;
+      border-block-end: 1px solid var(--line);
+    }
+
+    tbody tr:last-child {
+      border-block-end: 0;
+    }
+
+    td,
+    tbody th {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: none !important;
+    }
+  }
+
+  .t-thumb {
+    grid-area: thumb;
+    align-self: start;
+    inline-size: auto;
+  }
+
+  .t-thumb__frame {
+    inline-size: 100%;
+  }
+
+  .t-title {
+    grid-area: title;
+  }
+
+  .t-date {
+    grid-area: date;
+  }
+
+  .t-stat {
+    text-align: start;
+    font-size: 0.8125rem;
+  }
+
+  .t-stat--blue {
+    grid-area: score;
+  }
+  .t-stat--violet {
+    grid-area: rank;
+  }
+  .t-stat--teal {
+    grid-area: moon;
+  }
+
+  /* With the header row gone, the column name stays available to assistive tech. */
+  .t-label {
+    display: block;
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Pagination ---------- */
+.more {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-block-start: 1.5rem;
+}
+
+.more__btn {
+  min-inline-size: min(13rem, 100%);
+}
+
+.more__count {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ---------- Empty state ---------- */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 2.5rem 1.25rem;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--r-xl);
+  background: color-mix(in oklab, var(--surface) 65%, transparent);
+  text-align: center;
+
+  p {
+    max-inline-size: 28rem;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .btn {
+    margin-block-start: 0.6rem;
+  }
+}
+
+.empty__blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 2.5rem);
+  gap: 0.4rem;
+  margin-block-end: 0.5rem;
+}
+
+.empty__block {
+  aspect-ratio: 1;
+  border: 2px solid var(--edge);
+  border-radius: 0.65rem;
+  background: var(--tone);
+}
+
+.empty__block--blue {
+  --tone: var(--blue);
+}
+.empty__block--violet {
+  --tone: var(--violet);
+}
+.empty__block--teal {
+  --tone: var(--teal);
+}
+.empty__block--pink {
+  --tone: var(--pink);
+}
+.empty__block--amber {
+  --tone: var(--amber);
+}
+
+.empty__block--ghost {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+.empty__hint {
+  font-size: 0.875rem;
+}
+
+@media (forced-colors: active) {
+  .snap,
+  .tablewrap,
+  .cmdbar,
+  .empty {
+    border-color: CanvasText;
+  }
+
+  .stat-chip dd,
+  .plate {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,203 @@
+/* Challenge log: a heat-grid with one square per weekly challenge, one row per year.
+   Score tier is encoded by hue family AND by how full the square is (empty → full),
+   so it never relies on colour alone. */
+.log {
+  container: log / inline-size;
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.log__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.log__rows {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.log__row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.log__year {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+
+  &.skeleton-bar {
+    block-size: 0.9rem;
+    inline-size: 2rem;
+  }
+}
+
+.log__cells {
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: clamp(1px, 0.28cqi, 4px);
+}
+
+/* ---- Cell ---- */
+.cell {
+  --lvl: 0;
+  position: relative;
+  grid-column: var(--col, auto);
+  aspect-ratio: 1;
+  border: 1.5px solid transparent;
+  border-radius: clamp(2px, 0.4cqi, 4px);
+  background: var(--cell-empty);
+  transition: transform var(--t-fast) var(--ease);
+
+  &[data-tier='zero'] {
+    border-color: var(--blue-fg);
+    background: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 32%;
+      border-radius: 50%;
+      background: var(--blue-fg);
+    }
+  }
+
+  &[data-tier='t1'],
+  &[data-tier='t2'],
+  &[data-tier='t3'],
+  &[data-tier='t4'] {
+    border-color: var(--blue-fg);
+    background: linear-gradient(
+      to top,
+      var(--blue-fg) calc(var(--lvl) * 1%),
+      transparent 0
+    );
+  }
+
+  &[data-tier='t1'] {
+    --lvl: 25;
+  }
+  &[data-tier='t2'] {
+    --lvl: 50;
+  }
+  &[data-tier='t3'] {
+    --lvl: 75;
+  }
+  &[data-tier='t4'] {
+    --lvl: 100;
+  }
+
+  /* The highest score is gold. */
+  &.cell--top[data-tier] {
+    border-color: var(--amber-fg);
+    background: var(--amber);
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--surface);
+    outline: 2px solid var(--amber-fg);
+    outline-offset: 2px;
+  }
+
+  > button {
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+  }
+
+  &:has(> button:focus-visible) {
+    z-index: 4;
+  }
+
+  @media (hover: hover) {
+    &:has(> button:hover) {
+      z-index: 3;
+      transform: scale(1.35);
+    }
+  }
+}
+
+.cell--legend {
+  inline-size: 1.125rem;
+  flex: none;
+  grid-column: auto;
+}
+
+.log__readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.1rem;
+  min-block-size: 3.4rem;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.log__readout-title {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.log__readout .mono {
+  font-size: 0.8125rem;
+}
+
+/* Fewer, larger squares when the tile is narrow: rows wrap, calendar position is dropped. */
+@container log (max-width: 56rem) {
+  .log__cells {
+    grid-template-columns: repeat(27, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+
+  .cell {
+    grid-column: auto;
+    border-radius: 0.3rem;
+  }
+}
+
+@container log (max-width: 30rem) {
+  .log__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .log__cells {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cell {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+}
