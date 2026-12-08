@@ -1,0 +1,191 @@
+/* History chart: pencil on graph paper, with a real table behind it */
+.graph-card {
+  position: relative;
+  padding: 1.25rem clamp(0.75rem, 2vw, 1.5rem) 1rem;
+  border-radius: 0.4rem;
+  box-shadow: var(--shadow-paper);
+
+  &.on-paper {
+    background-color: var(--graph-paper);
+  }
+}
+
+.graph-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1.25rem;
+  margin-block-end: 0.4rem;
+}
+
+.graph-title {
+  font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.3rem);
+}
+
+.graph-hint {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.graph-wrap {
+  min-inline-size: 0;
+  overflow: clip;
+}
+
+.graph-empty {
+  padding-block: 2.5rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-align: center;
+}
+
+.chart {
+  display: block;
+  max-inline-size: none;
+}
+
+.chart-squares {
+  fill: none;
+  stroke: var(--graph-minor);
+  stroke-width: 1;
+}
+
+.chart-grid {
+  stroke: var(--graph-major);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.2;
+}
+
+.chart-axis {
+  stroke: var(--graphite);
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.chart-tick {
+  fill: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+}
+
+.chart-axis-title {
+  fill: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--graphite);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+
+  &.is-ghost {
+    opacity: 0.32;
+    stroke-width: 1.8;
+  }
+}
+
+.chart-star {
+  fill: var(--butter);
+  stroke: var(--graphite);
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+
+  &.is-best {
+    fill: var(--berry);
+    stroke: var(--ink);
+  }
+}
+
+.chart-callout {
+  fill: var(--berry);
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.graph-data {
+  margin-block-start: 0.5rem;
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: var(--tap);
+    padding: 0.25rem 0.6rem 0.25rem 0.2rem;
+    border-radius: 0.3rem;
+    color: var(--link);
+    cursor: pointer;
+    font-weight: 800;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: '+';
+      display: grid;
+      place-items: center;
+      inline-size: 1.4rem;
+      block-size: 1.4rem;
+      border: 2px dashed currentColor;
+      border-radius: 0.4rem;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+  }
+
+  &[open] summary::before {
+    content: '−';
+  }
+}
+
+.table-scroll {
+  max-block-size: 20rem;
+  margin-block-start: 0.4rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block-start: 2px dashed var(--ink-soft);
+
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border-block-end: 1px solid var(--rule);
+    text-align: start;
+  }
+
+  thead th {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--graph-paper);
+    font-weight: 800;
+  }
+
+  tbody th {
+    font-weight: 700;
+  }
+
+  td.num {
+    text-align: end;
+    font-weight: 700;
+  }
+}

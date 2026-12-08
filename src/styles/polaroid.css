@@ -1,0 +1,311 @@
+/* Polaroids: the paper frame, the photo window, stat stamps and the pencil-sketch stand-in */
+.polaroid {
+  --tape-tilt: -3deg;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.7rem 0.85rem;
+  border-radius: 0.2rem;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-paper);
+  color: var(--ink);
+  translate: 0 0;
+  rotate: var(--tilt, 0deg);
+  scale: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      rotate var(--dur) var(--ease),
+      translate var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  &::before {
+    content: '';
+    inset-block-start: -0.85rem;
+    inset-inline-start: calc(50% - 2.75rem);
+    rotate: var(--tape-tilt);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        rotate var(--dur) var(--ease),
+        translate var(--dur) var(--ease);
+    }
+  }
+
+  &[data-tape='0'] {
+    --tape: var(--mint);
+  }
+
+  &[data-tape='1'] {
+    --tape: var(--rose);
+    --tape-tilt: 3deg;
+  }
+
+  &[data-tape='2'] {
+    --tape: var(--butter);
+    --tape-tilt: -1.5deg;
+  }
+
+  &[data-tape='3'] {
+    --tape: var(--sky);
+    --tape-tilt: 2deg;
+  }
+}
+
+/* Cover: the whole polaroid sits inside one button (the ring is drawn on the frame itself) */
+.snap-wrap {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  /* Straighten and lift; the ring is drawn on the straightened frame so it stays crisp */
+  &:focus-visible .polaroid {
+    rotate: 0deg;
+    translate: 0 -6px;
+    box-shadow: var(--shadow-lift);
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+
+    &::before {
+      rotate: calc(var(--tape-tilt) * 2);
+      translate: 0 -3px;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover .polaroid {
+      rotate: 0deg;
+      translate: 0 -6px;
+      box-shadow: var(--shadow-lift);
+
+      &::before {
+        rotate: calc(var(--tape-tilt) * 2);
+        translate: 0 -3px;
+      }
+    }
+  }
+
+  &:active .polaroid {
+    scale: 0.985;
+  }
+}
+
+/* Cards: the title is the one button and its hit area is stretched over the whole card */
+.snap {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.polaroid.is-card {
+  &:has(.snap:focus-visible) {
+    rotate: 0deg;
+    translate: 0 -6px;
+    box-shadow: var(--shadow-lift);
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+
+    &::before {
+      rotate: calc(var(--tape-tilt) * 2);
+      translate: 0 -3px;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      rotate: 0deg;
+      translate: 0 -6px;
+      box-shadow: var(--shadow-lift);
+
+      &::before {
+        rotate: calc(var(--tape-tilt) * 2);
+        translate: 0 -3px;
+      }
+    }
+  }
+
+  &:has(.snap:active) {
+    scale: 0.985;
+  }
+}
+.photo {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.1rem;
+  background: var(--paper-shade);
+  box-shadow: inset 0 0 0 1px rgb(59 47 42 / 0.14);
+
+  & > img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* A faint inner vignette, like a slightly faded print */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 1.6rem rgb(60 35 10 / 0.18);
+    pointer-events: none;
+  }
+
+  &.is-empty {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.1rem;
+    color: var(--ink-soft);
+    background:
+      radial-gradient(circle at 50% 42%, rgb(255 255 255 / 0.6), transparent 66%),
+      repeating-linear-gradient(135deg, transparent 0 0.55rem, rgb(106 90 80 / 0.07) 0.55rem 0.6rem),
+      var(--paper-shade);
+  }
+
+  &.is-blank {
+    background:
+      radial-gradient(circle at 50% 42%, rgb(255 255 255 / 0.5), transparent 66%),
+      var(--paper-shade);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pulse 1.6s ease-in-out 5;
+    }
+  }
+}
+
+.photo-doodle {
+  inline-size: 54cqi;
+  block-size: auto;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.photo-note {
+  font-size: clamp(1.25rem, 9cqi, 1.6rem);
+  color: var(--ink-soft);
+  text-align: center;
+
+  @container (inline-size < 9.5rem) {
+    display: none;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.polaroid-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0.1rem 0;
+}
+
+.polaroid-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.polaroid-title-text {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-block-end: 0.1em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.polaroid-theme,
+.polaroid-date {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.polaroid-theme {
+  font-weight: 800;
+}
+
+/* Stat stamps */
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.3rem 0.4rem;
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+
+  .icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}
+
+.stamp--score .icon {
+  color: #a1700f;
+}
+
+.stamp--rank .icon {
+  color: var(--berry);
+}
+
+.stamp--gems .icon {
+  color: var(--teal-deep);
+}
+
+@media (forced-colors: active) {
+  .polaroid {
+    border: 1px solid CanvasText;
+  }
+}

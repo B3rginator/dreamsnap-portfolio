@@ -1,0 +1,21 @@
+.site-footer {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+  text-align: center;
+}
+
+.footer-inner {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.flourish {
+  inline-size: 9rem;
+  block-size: auto;
+  color: var(--doodle);
+}
+
+.the-end {
+  color: var(--on-desk);
+  font-size: clamp(2.3rem, 1.7rem + 2vw, 3.1rem);
+}

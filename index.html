@@ -3,11 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Applies a saved theme override before first paint; the app keeps it in sync afterwards.
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        }
+      } catch (error) {}
+    </script>
     <meta
       name="description"
       content="A personal gallery of DreamSnaps, results, and Moonstones."
     />
-    <meta name="theme-color" content="#f5f2fb" />
+    <meta name="theme-color" content="#F7EEDB" media="(prefers-color-scheme: light)" data-scheme="light" />
+    <meta name="theme-color" content="#211A2C" media="(prefers-color-scheme: dark)" data-scheme="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F8DE8B'/%3E%3Cpath d='M16 5c.8 7 3.4 9.6 11 11-7.6 1.4-10.2 4-11 11-.8-7-3.4-9.6-11-11 7.6-1.4 10.2-4 11-11Z' fill='%233B2F2A'/%3E%3C/svg%3E"
+    />
     <title>DreamSnaps — My Gallery</title>
   </head>
   <body>

@@ -1,0 +1,345 @@
+/* Cover: an album page lying on the desk */
+.cover {
+  padding-block: 0.5rem clamp(2rem, 5vw, 4rem);
+}
+
+.album-page {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.1rem, 4vw, 3.5rem) clamp(2.25rem, 4vw, 3.5rem)
+    clamp(2.9rem, 7vw, 6rem);
+  border-radius: 0.8rem 1.4rem 1.1rem 0.7rem;
+  box-shadow:
+    0 1px 1px var(--shadow-a),
+    0 26px 44px -20px var(--shadow-c);
+
+  /* Binder holes along the spine: the desk shows through */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: clamp(1.7rem, 4.4vw, 3.6rem);
+    background: radial-gradient(
+        circle,
+        var(--desk) 0 0.42rem,
+        rgb(0 0 0 / 0.22) 0.42rem 0.52rem,
+        transparent 0.56rem
+      )
+      center top 2.4rem / 100% 8rem repeat-y;
+    pointer-events: none;
+  }
+
+  /* Running stitches around the page */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0.7rem 0.7rem 0.7rem clamp(2.3rem, 5.6vw, 4.4rem);
+    border: 2px dashed color-mix(in oklab, var(--kraft) 80%, transparent);
+    border-radius: 0.45rem;
+    pointer-events: none;
+  }
+}
+
+.page-tape {
+  inset-block-start: -0.55rem;
+
+  &.page-tape--a {
+    inset-inline-start: clamp(3rem, 9vw, 7rem);
+    rotate: -4deg;
+  }
+
+  &.page-tape--b {
+    inset-inline-end: clamp(1.5rem, 5vw, 4rem);
+    rotate: 5deg;
+  }
+}
+
+.cover-grid {
+  container: cover / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-areas:
+    'copy'
+    'feature'
+    'stickers';
+
+  @media (min-width: 56rem) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'copy feature'
+      'stickers feature';
+    align-items: center;
+  }
+}
+
+.cover-copy {
+  grid-area: copy;
+  container-type: inline-size;
+  min-inline-size: 0;
+  align-self: end;
+}
+
+.cover-title {
+  position: relative;
+  color: var(--ink);
+  font-size: clamp(2.6rem, 17cqi, 6.6rem);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.cover-title-my {
+  display: block;
+  margin-block-end: -0.12em;
+  margin-inline-start: 0.1em;
+  color: var(--berry);
+  font-size: 0.62em;
+  letter-spacing: 0;
+  rotate: -5deg;
+  transform-origin: left bottom;
+  width: fit-content;
+}
+
+.cover-title-main {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  text-shadow: 0.035em 0.05em 0 color-mix(in oklab, var(--rose) 62%, transparent);
+}
+
+.cover-squiggle {
+  position: absolute;
+  inset-inline: 0.05em;
+  inset-block-end: -0.1em;
+  inline-size: calc(100% - 0.1em);
+  block-size: 0.16em;
+  color: var(--teal);
+  stroke-width: 4;
+}
+
+.cover-sparkles {
+  position: absolute;
+  inset-block-start: -0.35em;
+  inset-inline-end: -0.05em;
+  inline-size: 0.78em;
+  block-size: 0.78em;
+  color: var(--kraft);
+  stroke-width: 2.5;
+}
+
+.cover-tagline {
+  max-inline-size: 20ch;
+  margin-block-start: 1.4rem;
+  color: var(--ink-soft);
+  font-size: clamp(1.7rem, 9.5cqi, 2.5rem);
+}
+
+.cover-copy .pinned-note {
+  margin-block-start: 1.5rem;
+}
+
+/* Number stickers */
+.stickers {
+  grid-area: stickers;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  justify-self: center;
+  padding-block-end: 0.75rem;
+
+  /* Big text sizes: one sticker per row instead of cramped circles */
+  @container cover (inline-size < 14rem) {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 11rem;
+  }
+
+  @container cover (inline-size >= 32rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-inline-size: 38rem;
+  }
+
+  @container cover (inline-size >= 66rem) {
+    justify-self: start;
+    max-inline-size: 36rem;
+    margin-inline-start: -0.5rem;
+  }
+}
+
+.sticker {
+  --sticker: var(--butter);
+
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  color: var(--ink);
+  filter: drop-shadow(0 1px 1px var(--shadow-a)) drop-shadow(0 6px 7px var(--shadow-b));
+  rotate: var(--tilt, 0deg);
+
+  &:nth-child(even) {
+    translate: 0 0.7rem;
+  }
+}
+
+.sticker--butter {
+  --sticker: var(--butter);
+}
+
+.sticker--mint {
+  --sticker: var(--mint);
+}
+
+.sticker--rose {
+  --sticker: var(--rose);
+}
+
+.sticker--sky {
+  --sticker: var(--sky);
+}
+
+.sticker-shape {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.sticker-die {
+  fill: var(--paper);
+}
+
+.sticker-face {
+  fill: var(--sticker);
+}
+
+.sticker-stitch {
+  fill: none;
+  stroke: rgb(59 47 42 / 0.4);
+  stroke-dasharray: 3 3.4;
+  stroke-width: 1.2;
+}
+
+.sticker-body {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1cqi;
+  block-size: 100%;
+  padding-inline: 15cqi;
+  text-align: center;
+}
+
+.sticker-icon {
+  inline-size: 16cqi;
+  block-size: 16cqi;
+  stroke-width: 2.1;
+}
+
+.sticker-value {
+  font-size: min(30cqi, calc(116cqi / var(--chars)));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sticker-label {
+  font-size: clamp(0.75rem, 9.4cqi, 0.875rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Best-rank polaroid with its handwritten note */
+.feature {
+  grid-area: feature;
+  position: relative;
+  inline-size: min(100%, 30rem);
+  justify-self: center;
+  padding-block: 1.5rem 3.4rem;
+}
+
+.polaroid--feature {
+  --tilt: 2.2deg;
+
+  padding: 0.9rem 0.9rem 0.8rem;
+
+  &::before {
+    display: none;
+  }
+
+  .polaroid-caption {
+    gap: 0.25rem;
+    min-block-size: 4.6rem;
+    padding-block: 0.95rem 0.35rem;
+  }
+
+  .polaroid-title {
+    font-size: clamp(2rem, 1.4rem + 2vw, 2.5rem);
+  }
+
+  .polaroid-date {
+    font-size: 0.9rem;
+  }
+
+  &.is-blank .photo {
+    animation-iteration-count: 5;
+  }
+}
+
+.feature-tape-a {
+  inset-block-start: -0.7rem;
+  inset-inline-start: -1.7rem;
+  rotate: -38deg;
+}
+
+.feature-tape-b {
+  inset-block-start: -0.7rem;
+  inset-inline-end: -1.7rem;
+  rotate: 36deg;
+}
+
+@media (max-width: 30rem) {
+  .feature-tape-a {
+    inset-inline-start: -1.1rem;
+  }
+
+  .feature-tape-b {
+    inset-inline-end: -1.1rem;
+  }
+}
+
+.annotation {
+  position: absolute;
+  inset-inline-start: -0.5rem;
+  inset-block-end: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  color: var(--berry);
+  pointer-events: none;
+  rotate: -4deg;
+}
+
+.annotation-arrow {
+  inline-size: 4.6rem;
+  block-size: auto;
+  margin-block-end: 0.5rem;
+  color: var(--berry);
+  stroke-width: 2.6;
+}
+
+.annotation-text {
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 2.7rem);
+  color: var(--berry);
+}
+
+@media (max-width: 55.99rem) {
+  .annotation {
+    inset-inline: 0;
+    justify-content: center;
+  }
+}
