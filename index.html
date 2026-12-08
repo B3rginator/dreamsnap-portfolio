@@ -2,16 +2,57 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="description"
       content="A personal gallery of DreamSnaps, results, and Moonstones."
     />
-    <meta name="theme-color" content="#f5f2fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2eb" data-scheme="light" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b" data-scheme="dark" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+            meta.content = stored === 'dark' ? '#0a0a0b' : '#f5f2eb';
+          });
+        }
+      } catch (error) {}
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Crect x='5' y='8' width='22' height='16' fill='none' stroke='%23d9b36c' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='13.5' r='2.25' fill='%23d9b36c'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%data/dreamsnaps.json"
+      as="fetch"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>DreamSnaps — My Gallery</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>DreamSnaps needs JavaScript to show the gallery.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
